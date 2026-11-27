@@ -1,0 +1,158 @@
+You are building "SCBC Matrix", the website of S&C Business Consultants (Pvt) Ltd, a Sri Lankan consultancy (company registration, accounting, taxation, auditing, loan proposals, project reports, visa business proposals). I am attaching a PRD (4 parts) and a 3D build guide. Follow both, with the priority rules below.
+
+PRIORITY RULES (when documents conflict)
+1. PRD wins on: scope, pages, content rules, motion rules, performance budgets, accessibility.
+2. The 3D guide wins on: HOW the 3D is built (techniques).
+3. Do not invent company facts. Stats and credentials render only if verified:true in /content. Phone number "+94 26 222 27878" is wrong (extra digit): leave a TODO placeholder, do not guess.
+
+DESIGN SYSTEM: APPLE.COM FIDELITY
+- Before styling, open apple.com (an iPhone or Mac product page) and inspect the real computed values: font-family, font-size, line-height, font-weight, letter-spacing, colors, nav height, button radius, tile padding. Put what you find in /styles/tokens.css and show me the table. Use these over any value in the PRD that differs.
+- Font stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif. Display sizes (20px+) use SF Pro Display metrics with negative letter-spacing like Apple; body uses Text metrics. Self-host Inter as the fallback. Do NOT bundle SF Pro. Prepare for Sinhala/Tamil later (Noto Sans Sinhala/Tamil, loaded only when selected).
+- Layout pattern: translucent black frosted nav, full-width tiles alternating #F5F5F7 and black, centered title, one-line tagline (under 9 words), two pill buttons (Learn more, Get a quote), then a large product visual. Pill radius 980px. Light and dark themes.
+- Original SCBC wordmark and original 3D objects only. No Apple logo, art or copy.
+
+MOTION RULES (strict)
+- No animation on text, nav items or buttons: no fades, slides, count-ups, or scroll reveals. Stats are static.
+- Motion exists only in the 3D canvas (objects, water, splashes, scroll-linked rotation). prefers-reduced-motion, WebGL failure, or low-power devices show a static poster image.
+
+3D ARCHITECTURE (from the guide)
+- Next.js 15 App Router + TypeScript strict + Tailwind. Plain three.js, one engine class, ONE fixed full-screen canvas behind the HTML (z-0), normal HTML sections scrolling over it (z-10). Use overflow-x: clip, never hidden.
+- Seven original objects in real millimetres, built procedurally (under 4k triangles each, with a slot for .glb replacements): registration seal on folded certificate; calculator with ledger; coin stack with percent tag; magnifier over document; navy folder with brass key; bound report with rolled chart; passport-style booklet with embossed globe.
+- Each object rests on an interactive water surface (Gerstner waves, ripple simulation on tap, buoyancy from the same wave math). It drops in once as its tile enters view, splashes, bobs, settles. Instanced splash particle pool with quality tiers.
+- Materials: MeshPhysicalMaterial, two materials per part (satin face, polished edge), small bevels, generated brushed textures. Lighting: PMREM mini studio (dark room, off-axis softbox, two strip lights), environment rotates slightly with cursor/tilt. Glass reflects the environment only.
+- Scroll drives the camera and object rotation via a cue list; frame by size, not distance, so it works on phone and desktop. Drive reveals from scroll position, not IntersectionObserver.
+- Optional but welcome on service pages: a subtle "blueprint" toggle that swaps surfaces for edges. Skip sound by default (accessibility); if added, only after an explicit tap.
+- Post: light bloom (high threshold), ACES tone mapping, subtle grain, all dropped on low tiers.
+- Performance: poster is the LCP element, 3D loads after idle; pixel ratio capped (1.5 mobile); quality tiers high/medium/low/off from device memory, saveData and a frame-time probe; if fps < 40 step down. Targets: LCP < 2.5s, INP < 100ms, CLS < 0.1, initial JS < 170KB gzip, 3D chunk < 350KB gzip.
+- Canvas is aria-hidden; every tile has the same text and CTAs in normal DOM order.
+
+PRODUCT SCOPE (follow PRD Part 3)
+- Pages: Home, 7 service pages, Tools (Income tax, VAT, APIT calculators + tax rates hub), Insights (MDX), About, Contact, legal pages.
+- Tax rates in versioned JSON (effectiveFrom, source, verifiedOn), never hard-coded; pure unit-tested calculation functions; disclaimer and "Want an accountant to verify this?" CTA.
+- Consultation form (React Hook Form + Zod, honeypot + Turnstile + rate limit) emailing info@scbcmatrix.com, with WhatsApp fallback on failure. WhatsApp deep links with per-service prefilled message, click-to-call, mobile bottom action bar (Call, WhatsApp, Consult).
+- Two LocalBusiness/ProfessionalService JSON-LD records: Trincomalee head office and Mount Lavinia branch. SEO metadata, sitemap, Open Graph images.
+- Accessibility WCAG 2.1 AA, 48px touch targets, 100svh/100dvh, safe-area insets, no horizontal scroll from 320px.
+
+HOW TO WORK
+1. First reply: a short plan, the Apple token table you extracted, and a list of questions or missing content. Do not write code yet.
+2. Then build in the PRD's phase order: MVP without 3D first (pages, form, contact, SEO), then tools, then the 3D scenes. The site must be useful even if 3D slips.
+3. Use placeholder content marked TODO for anything unverified. Never fabricate stats, testimonials, tax rates, or credentials.
+4. After each phase, check against the PRD quality checklist and tell me what failed. Remind me to test 3D on a real phone.
+
+
+
+
+
+
+### 1. Office Phone Numbers & WhatsApp
+
+* **Trincomalee Head Office:**
+* **Website Listing:** `+94 26 222 27878` *(Note: This has 10 digits after `+94`—standard Sri Lankan landlines have 9 digits after `+94`, e.g., `+94 26 222 7878` or `+94 26 222 2787`. Verify the exact landline digit before publishing).*
+* **Google Maps Listing (Matrix Auditors & Co, Trincomalee:** `076 210 0757` (`+94 76 210 0757`).
+
+
+* **Mount Lavinia / Colombo Branch (SCBC (PVT) LTD - MOUNT LAVINIA BRANCH:**
+* **Mobile Numbers (Website):** `+94 76 2100 777` and `+94 76 2100 757` *(Google Maps lists `076 210 0777` for this branch).*
+* **Colombo Hotline (Website):** `011 7780 838` (`+94 11 778 0838`).
+
+
+* **WhatsApp Number:** **Unverified.** Neither the website nor the public Google Business Profiles explicitly label which mobile number (`+94 76 210 0777` or `+94 76 210 0757`) is the primary WhatsApp line.
+
+---
+
+### 2. Addresses, Opening Hours & Map Coordinates (for JSON-LD)
+
+Exact `latitude` and `longitude` coordinates are not exposed by Google Maps data or the website and should be pinned manually via Google Maps before adding `GeoCoordinates` to JSON-LD. Additionally, there are discrepancies between the website and Google Maps listings that should be standardized:
+
+| Field | Trincomalee Head Office | Dehiwala-Mount Lavinia / Colombo Branch |
+| --- | --- | --- |
+| **Address (Website)** | `#135, 2nd Floor, Inner Harbour Rd, Orr's Hill, Trincomalee, 31000` | `#52A, Attidiya, Manthrimulla Cross Rd, Mount Lavinia, Colombo, 521010` *(Note: Standard Sri Lankan postal code for Mount Lavinia is `10370` and Attidiya is `10350`; `521010` is invalid).* |
+| **Address (Google Maps)** | `2nd Floor, 135 Inner Harbour Rd, Trincomalee 31000` | `Colombo 00700` *(Pin is currently placed in Colombo 07 rather than Attidiya).* |
+| **Opening Hours (Website)** | Mon – Fri: `09:00 AM – 05:00 PM` (`Mo-Fr 09:00-17:00`) | Mon – Fri: `09:00 AM – 05:00 PM` (`Mo-Fr 09:00-17:00`) |
+| **Opening Hours (Google Maps)** | Mon – Sat: `9:00 AM – 5:00 PM`, Sun: Closed | Mon: `8:30 AM – 5:30 AM` *(likely a typo on GBP)*, Tue – Sun: Closed |
+| **Map Coordinates** | **Not verified** (requires manual pin check) | **Not verified** (requires manual pin check) |
+
+---
+
+### 3. Verified Facts for `/content`
+
+Only facts explicitly verifiable from the live site and public business listings are listed below; everything else should remain hidden until confirmed with the client:
+
+* **Legal Entity Name:** S&C Business Consultants (Pvt) Ltd (also operating alongside **Matrix Auditors & Co** at the Trincomalee address).
+* **Year Founded:** **2018** (*"since 2018"* in the site header logo and footer; note that the hero section also states *"15+ years experience"*, which reflects cumulative team/industry experience rather than the incorporation year).
+* **Public Contact Email:** `info@scbcmatrix.com`
+* **Core Service Areas (7):** Company Registration, Accounting & Bookkeeping, Taxation, Auditing, Loan Proposal, Project Reports, and Visa Business Proposal.
+* **Published Track Record Stats (on homepage):**
+* `500+` Businesses Registered
+* `15+` Years of Experience
+* `98%` Client Satisfaction / Retention
+
+
+* **Hidden / Unverified Items (Do Not Publish Yet):**
+* **Registrations & Licenses:** No CA Sri Lanka firm registration numbers, IRD Authorized Tax Agent numbers, or ROC incorporation numbers are published or verifiable.
+* **Team Details:** No individual partner names, leadership bios, or staff counts are publicly verifiable (only generic mentions of *"Chartered accountants, tax professionals, and legal experts"*).
+* **Client Testimonials:** The three homepage quotes (Rajesh Munasinghe, Sanduni Perera, Arjun Kumarasinghe) are unverified outside the homepage and should be confirmed before reuse.
+
+
+
+---
+
+### 4. Sri Lanka Tax Rates (Income Tax, VAT & APIT)
+
+These rates are verified directly against official **Inland Revenue Department (IRD)** legislation and public notices, and remain the active rates in force for **Year of Assessment 2025/2026** and **2026/2027**:
+
+#### A. Individual Income Tax (Resident & Non-Resident Individuals)
+
+* **Source Document:** [Inland Revenue (Amendment) Act, No. 2 of 2025](https://www.parliament.lk/uploads/acts/gbills/english/6379.pdf) (certified 20 March 2025) & [IRD Notice PN/IT/2025-01](https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/666/PN_IT_2025-01_26032025_E.pdf).
+* **Effective Date:** **1 April 2025** (applicable from Y/A 2025/2026 onwards).
+* **Annual Tax-Free Personal Relief:** **Rs. 1,800,000** per year (for resident individuals and non-resident Sri Lankan citizens).
+
+| Annual Taxable Income (After Rs. 1,800,000 Relief) | Marginal Tax Rate |
+| --- | --- |
+| First Rs. 1,000,000 | **6%** |
+| Next Rs. 500,000 (Rs. 1,000,001 – Rs. 1,500,000) | **18%** |
+| Next Rs. 500,000 (Rs. 1,500,001 – Rs. 2,000,000) | **24%** |
+| Next Rs. 500,000 (Rs. 2,000,001 – Rs. 2,500,000) | **30%** |
+| Balance exceeding Rs. 2,500,000 | **36%** |
+
+* **Special Individual Rates (Effective 1 April 2025):**
+* **Service Exports & Foreign-Source Income** (remitted in foreign currency through a Sri Lankan bank): Capped at **15%**.
+* **Betting, Gaming, Liquor & Tobacco Business Income:** **45%**.
+* **Interest / Discount Withholding Tax (AIT/WHT):** **10%**.
+
+
+
+#### B. Corporate Income Tax (Companies)
+
+* **Source Document:** [Inland Revenue (Amendment) Act, No. 2 of 2025](https://www.parliament.lk/uploads/acts/gbills/english/6379.pdf) & [IRD Tax Chart 2025/2026](https://www.ird.gov.lk/en/publications/SitePages/tax_chart_2526.aspx?menuid=1404).
+* **Effective Date:** **1 April 2025** (for the 15% foreign-currency service/source rate and 45% special rate; the 30% standard rate has been in effect since 1 October 2022).
+* **Rates:**
+* **Standard Corporate Rate:** **30%**
+* **Service Exports & Foreign-Source Income (in foreign currency via bank):** **15%**
+* **Betting, Gaming, Liquor & Tobacco:** **45%**
+
+
+
+#### C. Advance Personal Income Tax (APIT) — Monthly Primary Employment (Table 01)
+
+* **Source Document:** [IRD APIT Tax Tables (2025/2026 — Table 01)](https://www.ird.gov.lk/en/publications/sitepages/apit_tax_tables.aspx?menuid=1502).
+* **Effective Date:** **1 April 2025** (and continues to apply for Y/A 2026/2027 as specified by the Commissioner General).
+* **Monthly Tax-Free Threshold:** **Rs. 150,000** per month (for residents and non-resident citizens).
+
+| Monthly Gross Employment Income (Rs.) | Monthly APIT Formula |
+| --- | --- |
+| Up to Rs. 150,000 | **Rs. 0 (Exempt)** |
+| Rs. 150,001 – Rs. 233,333 | **(6% × Monthly Income) − Rs. 9,000** |
+| Rs. 233,334 – Rs. 275,000 | **(18% × Monthly Income) − Rs. 37,000** |
+| Rs. 275,001 – Rs. 316,667 | **(24% × Monthly Income) − Rs. 53,500** |
+| Rs. 316,668 – Rs. 358,333 | **(30% × Monthly Income) − Rs. 72,500** |
+| Above Rs. 358,333 | **(36% × Monthly Income) − Rs. 94,000** |
+
+#### D. Value Added Tax (VAT)
+
+* **Source Document:** [Value Added Tax (Amendment) Act, No. 16 of 2024](https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/577/PN_VAT_2024_-_01_26032024%20_E.pdf) (Extraordinary Gazette No. 2363/22) and [Value Added Tax (Amendment) Act, No. 4 of 2025](https://www.fonoa.com/resources/blog/sri-lanka-imposes-vat-cross-border-digital-services).
+* **Standard VAT Rate:** **18%** — Effective **1 January 2024** (also applies to supply of financial services).
+* **Registration Threshold:** **Rs. 60,000,000 per annum** (or **Rs. 15,000,000 per quarter/month**) — Effective **1 January 2024**.
+* **Cross-Border Digital Services (Non-Resident Electronic Platforms):** **18%** — Effective **1 April 2026** (deferred from 1 October 2025).
+
+

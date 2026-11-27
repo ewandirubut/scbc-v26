@@ -1,0 +1,10 @@
+# Cloudflare Pages security headers (Phase 6). CSP is intentionally not set yet: add it once the final
+# third-party list (Plausible, Turnstile, form provider) is confirmed. TODO(verify) before launch.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+/sw.js
+  Cache-Control: no-cache

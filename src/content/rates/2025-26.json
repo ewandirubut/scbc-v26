@@ -1,0 +1,42 @@
+{
+  "version": "2025-26.1",
+  "effectiveFrom": "2025-04-01",
+  "reviewBy": "2026-03-31",
+  "source": "Inland Revenue (Amendment) Act, No. 2 of 2025; IRD Notice PN/IT/2025-01",
+  "sourceUrl": "https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/666/PN_IT_2025-01_26032025_E.pdf",
+  "verifiedBy": "TODO(verify): Matrix reviewer",
+  "verifiedOn": null,
+  "incomeTax": {
+    "effectiveFrom": "2025-04-01",
+    "source": "Inland Revenue (Amendment) Act, No. 2 of 2025; IRD Notice PN/IT/2025-01",
+    "sourceUrl": "https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/666/PN_IT_2025-01_26032025_E.pdf",
+    "personalRelief": { "annual": 1800000, "monthly": 150000 },
+    "slabs": [
+      { "band": 1000000, "rate": 0.06 },
+      { "band": 500000, "rate": 0.18 },
+      { "band": 500000, "rate": 0.24 },
+      { "band": 500000, "rate": 0.30 },
+      { "band": null, "rate": 0.36 }
+    ],
+    "foreignServiceExportCap": 0.15
+  },
+  "apit": {
+    "effectiveFrom": "2025-04-01",
+    "source": "IRD APIT Tax Tables 2025/2026, Table 01 (monthly primary employment)",
+    "sourceUrl": "https://www.ird.gov.lk/en/publications/sitepages/apit_tax_tables.aspx?menuid=1502",
+    "basis": "monthly",
+    "relief": 150000,
+    "slabsMonthly": "incomeTax.slabs / 12"
+  },
+  "vat": {
+    "effectiveFrom": "2024-01-01",
+    "source": "Value Added Tax (Amendment) Act, No. 16 of 2024",
+    "sourceUrl": "https://www.ird.gov.lk/en/Lists/Latest%20News%20%20Notices/Attachments/577/PN_VAT_2024_-_01_26032024%20_E.pdf",
+    "standardRate": 0.18,
+    "registrationThreshold": { "annual": 60000000, "quarterly": 15000000 }
+  },
+  "whtNote": "TODO(verify): only the interest rate is confirmed from the live rate card. Add dividends, rent, service fees etc. from Matrix's source.",
+  "wht": [
+    { "payment": "Interest", "rate": 0.10, "notes": "As shown on the current deomatrix.com rate card. TODO(verify) source." }
+  ]
+}

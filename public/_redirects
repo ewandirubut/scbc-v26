@@ -1,0 +1,37 @@
+# Cloudflare Pages legacy redirects (PRD v1.1 §3.5). Single 301 hops only, every target is a 200 page.
+/why-choose-us              /about#why-matrix              301
+/why-choose-us/             /about#why-matrix              301
+/resources/insights         /                            301
+/resources/insights/        /                            301
+/resources/insights/*       /                            301
+/resources                  /                            301
+# v23: insights (placeholder articles) and /tools removed
+/insights                   /                            301
+/insights/*                 /                            301
+/tools                      /tax-calculator              301
+/tools/*                    /tax-calculator              301
+# Project Reports retired (client decision 19 Nov 2026)
+/services/project-reports   /services                    301
+/services/project-reports/  /services                    301
+# TODO(verify): legacy service URLs. Add one line per live service URL from Matrix's crawl, e.g.:
+# /company-registration     /services/company-registration   301
+# /services/audit           /services/auditing               301
+/find-your-service /services 301
+# v24: Business Solutions (retainers + client portal) removed; single hop to /services (no chain via /client-portal)
+/solutions                  /services                    301
+/solutions/                 /services                    301
+/client-portal              /services                    301
+/client-portal/             /services                    301
+# v26: the six service guides merged into one page (/guides); each old guide URL lands on its tab
+/services/company-registration         /guides#company-registration       301
+/services/company-registration/        /guides#company-registration       301
+/services/accounting                   /guides#accounting                 301
+/services/accounting/                  /guides#accounting                 301
+/services/taxation                     /guides#taxation                   301
+/services/taxation/                    /guides#taxation                   301
+/services/auditing                     /guides#auditing                   301
+/services/auditing/                    /guides#auditing                   301
+/services/loan-proposals               /guides#loan-proposals             301
+/services/loan-proposals/              /guides#loan-proposals             301
+/services/visa-business-proposals      /guides#visa-business-proposals    301
+/services/visa-business-proposals/     /guides#visa-business-proposals    301

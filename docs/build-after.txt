@@ -1,0 +1,36 @@
+Route (app)                                          Size     First Load JS
+┌ ○ /                                                2.63 kB         147 kB
+├ ○ /_not-found                                      139 B           106 kB
+├ ○ /about                                           2.81 kB         108 kB
+├ ○ /client-portal                                   4.16 kB         110 kB
+├ ○ /contact                                         3.24 kB         140 kB
+├ ○ /find-your-service                               2.81 kB         108 kB
+├ ○ /how-it-works                                    2.81 kB         108 kB
+├ ○ /insights                                        2.81 kB         108 kB
+├ ● /insights/[slug]                                 2.81 kB         108 kB
+├   ├ /insights/choosing-a-business-structure
+├   ├ /insights/sri-lanka-2025-26-tax-changes
+├   └ /insights/vat-18-percent-compliance-checklist
+├ ○ /manifest.webmanifest                            0 B                0 B
+├ ○ /offline                                         2.81 kB         108 kB
+├ ○ /privacy                                         2.81 kB         108 kB
+├ ○ /robots.txt                                      0 B                0 B
+├ ○ /services                                        5.4 kB          111 kB
+├ ● /services/[slug]                                 3.24 kB         140 kB
+├   ├ /services/company-registration
+├   ├ /services/accounting
+├   ├ /services/taxation
+├   └ [+3 more paths]
+├ ○ /sitemap.xml                                     0 B                0 B
+├ ○ /solutions                                       2.81 kB         108 kB
+├ ○ /terms                                           2.81 kB         108 kB
+├ ○ /tool-disclaimer                                 2.81 kB         108 kB
+├ ○ /tools                                           2.81 kB         108 kB
+├ ○ /tools/apit                                      186 B           113 kB
+├ ○ /tools/income-tax                                186 B           113 kB
+├ ○ /tools/rates                                     2.81 kB         108 kB
+└ ○ /tools/vat                                       186 B           113 kB
++ First Load JS shared by all                        106 kB
+  ├ chunks/4bd1b696-3402e8673e8ea195.js              52.9 kB
+  ├ chunks/517-00af3492d4ce93fe.js                   50.5 kB
+  └ other shared chunks (total)                      2.07 kB

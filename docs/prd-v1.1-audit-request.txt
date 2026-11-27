@@ -1,0 +1,30 @@
+Update `SCBC-PRD.pdf` to incorporate the following 5 mandatory additions derived from auditing the live website (`scbcmatrix.com`), ensuring zero loss of existing client workflows, SEO equity, or compliance accuracy:
+
+1. **Preserve the Client Portal & Legacy Routes (Sections 1.7, 3.1, & 3.5):**
+   - Add `/client-portal` to the Information Architecture and as a **Must** requirement in Section 3.1. It must feature an interactive compliance dashboard preview (Compliance Score, Active Filings, Next Deadline, Documents on File), highlight the three core retainer tools (**Compliance Calendar**, **Document Vault**, **Direct Messaging**), and link directly to `portal.scbc.lk/dashboard` alongside **"Request Access"** and **"View Retainer Plans"** CTAs.
+   - Add `/solutions` (Retainer Plans) to the IA or map it clearly within the Services/Pricing architecture.
+   - Add a mandatory **301 Legacy URL Redirect Map** in Section 3.5 (and Phase 2 exit criteria) covering `/solutions`, `/why-choose-us`, `/client-portal`, `/resources/insights/*`, and existing service URLs so no existing links or search rankings break.
+   - Require migrating the 3 existing insight articles (*Sri Lanka's 2025/26 Tax Changes*, *VAT at 18% Compliance Checklist*, and *Choosing a Business Structure*) into `/content/insights`.
+
+2. **Fix Broken Contact Data, Postal Codes & Schema Details (Sections 1.2 & 3.5):**
+   - Flag and resolve the broken 10-digit Trincomalee landline (`+94 26 222 27878`) to a valid 9-digit Sri Lankan number before launch.
+   - Replace the invalid Colombo/Mount Lavinia postal code (`521010`) with the valid postal code (`10370` for Mount Lavinia / `10350` for Attidiya) for `#52A, Attidiya, Manthrimulla Cross Rd, Mount Lavinia, Colombo`.
+   - Explicitly designate which Colombo mobile line (`+94 76 2100 777` or `+94 76 2100 757`) is the official WhatsApp Business number for `wa.me` deep links, add exact `latitude`/`longitude` coordinates for both offices, and include operating hours (`Mon – Fri: 09:00 AM – 05:00 PM`) in the `LocalBusiness` / `ProfessionalService` JSON-LD schema.
+   - Clarify how the sister firm **Matrix Auditors & Co** (sharing the Trincomalee office and `scbcmatrix.com` branding) is presented on the Auditing and About pages.
+
+3. **Lock Down Exact Tax Calculator Formulas & Withholding Tax (Section 3.1 — FR-6 & FR-7):**
+   - Specify exact calculation rules in versioned JSON for **Individual Income Tax & APIT** (effective 1 April 2025): **Rs. 1,800,000/year (Rs. 150,000/month)** tax-free relief, progressive slabs (**6%** on first Rs. 1M, **18%** on next Rs. 500k, **24%** on next Rs. 500k, **30%** on next Rs. 500k, **36%** above Rs. 2.5M), and the **15%** cap for foreign-currency service exports/remittances.
+   - Specify the **VAT Calculator** rules: **18%** standard rate and mandatory registration threshold check (**Rs. 60M/year** or **Rs. 15M/quarter**).
+   - Add **Withholding Tax (WHT / AIT)** rates (e.g., 10% interest WHT) to **FR-7 (Tax Rates Hub)** so it matches the live site's rate card.
+   - Define URL query-parameter state (e.g., `?income=250000&period=monthly`) so shareable calculator links work statically without a backend database.
+
+4. **Upgrade Contact Form & Lead Capture Reliability (Sections 2.5, 3.1 FR-3, & 3.3):**
+   - Align the consultation form fields with the live contact page: First Name, Last Name, Email, Phone (`+94` validation), Company Name (optional), Service Interested In (including *Business Solutions* and *Other / General Enquiry*), and Message, plus the `"We respond within 1 business day"` SLA notice.
+   - Require **dual-write lead storage**: log every submission to a persistent database/webhook backup *in addition* to sending email to `info@scbcmatrix.com`, and trigger an automated confirmation email to the user.
+   - Include the Contact page's 6 core FAQs (free initial consultation, 7–10 working day registration timeline, island-wide digital service, fixed vs. retainer fee structure, VAT registration support, and custom document checklists).
+
+5. **Define Analytics Event Taxonomy & Light/Dark Theme Behavior (Sections 2.2 & 3.3):**
+   - Add an explicit event-tracking specification (`whatsapp_click`, `phone_click`, `calculator_complete`, `calculator_cta_click`, `consultation_submit`) tied directly to the 90-day KPIs in Section 1.4.
+   - Clarify in Section 2.2 whether Light/Dark tokens follow OS `prefers-color-scheme`, a manual UI toggle, or Apple-style hardcoded alternating light (`#F5F5F7`) and dark (`#1D1D1F`) product tiles.
+
+Keep all existing Apple-style design tokens, 3D water scene specs, static-text motion rules, and `verified: true` content gating intact, and output the updated sections cleanly.
