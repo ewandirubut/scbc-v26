@@ -105,20 +105,19 @@ export default function Contact() {
           .co-way:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 0 0 1px #E8E8ED, 0 28px 56px -30px rgba(0,30,80,.28); }
           .co-way:hover .pm-more::after { transform: translateX(4px); }
         }
-        .co-enq { max-width: 2000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px; align-items: stretch; }
-        .co-enq-info { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(32px, 4vw, 56px); border-radius: 28px; background: #000; color: #F5F5F7; }
+        .co-enq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch; }
+        .co-enq-info { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(32px, 4vw, 56px); background: #000; color: #F5F5F7; }
         .co-enq-title { margin: 0; font-size: clamp(36px, 4.2vw, 64px); line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; }
         .co-enq-lead { margin: 18px 0 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: #A1A1A6; max-width: 34ch; }
         .co-enq-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
         .co-enq-points li { display: flex; flex-direction: column; gap: 2px; padding-top: 18px; border-top: 1px solid #2C2C2E; }
         .co-enq-points b { font-size: 19px; font-weight: 600; }
         .co-enq-points span { font-size: 15px; color: #A1A1A6; }
-        .co-enq-form { padding: clamp(28px, 3.4vw, 52px); border-radius: 28px; background: #fff; }
+        .co-enq-form { padding: clamp(28px, 3.4vw, 52px); background: #fff; }
         @media (max-width: 1068px) { .co-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 899px) { .co-enq { grid-template-columns: 1fr; gap: 16px; } }
+        @media (max-width: 899px) { .co-enq { grid-template-columns: 1fr; } }
         @media (max-width: 734px) {
           .co-ways { grid-template-columns: 1fr; gap: 12px; }
-          .co-enq-info, .co-enq-form { border-radius: 22px; }
         }
         @media (prefers-reduced-motion: reduce) { .co-way { transition: none; } .co-way:hover { transform: none; } }
       `}</style>

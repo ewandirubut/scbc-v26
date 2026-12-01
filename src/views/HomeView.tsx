@@ -2,9 +2,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileBar from '@/components/MobileBar';
 import Intro, { introScript } from '@/components/Intro';
-import TaglineReveal from '@/components/home/TaglineReveal';
+import EchoLine from '@/components/home/EchoLine';
 import WaterCarousel from '@/components/home/WaterCarousel';
-import SkylineHero from '@/components/home/SkylineHero';
+import HeroStage from '@/components/home/HeroStage';
 import TiltCards, { type TiltCard } from '@/components/home/TiltCards';
 import { company, stats, waLink } from '@/content/site';
 import { journeySteps, whyChoose } from '@/content/services-catalog';
@@ -48,21 +48,10 @@ export default function HomeView({ lang }: { lang: Lang }) {
       <Intro />
       <Header />
       <main id="main" tabIndex={-1} className="pb-16 md:pb-0">
-        {/* 1. Skyline Hero */}
-        <SkylineHero />
+        {/* 1. Hero: dark stage with the scroll-driven seal (v30) */}
+        <HeroStage />
 
-        {/* 2. Our services: video cards */}
-        <section aria-labelledby="divisions-title" className="pm-shell">
-          <div className="pm-tile s-black" style={{ paddingBlock: 'clamp(40px, 6svh, 72px)' }}>
-            <div className="pm-head pm-wrap reveal" style={{ marginBottom: 'clamp(8px, 2svh, 24px)' }}>
-              <p className="pm-kicker">{t('What we do')}</p>
-              <h2 id="divisions-title" className="pm-h2" style={{ fontSize: 'clamp(36px, min(5.2vw, 7svh), 72px)' }}>{t('Our services.')}</h2>
-            </div>
-            <WaterCarousel />
-          </div>
-        </section>
-
-        {/* Proof strip: four small cards straight on the grey page */}
+        {/* 2. Proof strip */}
         <section aria-label={t('Why clients choose Matrix')} className="pm-shell s-gray">
           <ul className="pm-grid pm-grid-4">
             {[
@@ -76,10 +65,21 @@ export default function HomeView({ lang }: { lang: Lang }) {
           </ul>
         </section>
 
-        {/* 4. Tagline reveal */}
+        {/* 3. Promise: echo copies converge into the line on scroll */}
         <section aria-label={t('Our promise')} className="pm-shell">
-          <div className="pm-tile s-white text-center">
-            <div className="pm-wrap"><TaglineReveal lines={[t('Strategy. Solutions. Success.'), t('Your trust, our responsibility.')]} /></div>
+          <div className="pm-tile s-white text-center" style={{ paddingBlock: 'clamp(120px, 20svh, 200px)' }}>
+            <div className="pm-wrap"><EchoLine text={t('Your trust, our responsibility.')} /></div>
+          </div>
+        </section>
+
+        {/* 4. Our services: video cards (moved below the promise, v27) */}
+        <section aria-labelledby="divisions-title" className="pm-shell">
+          <div className="pm-tile s-black" style={{ paddingBlock: 'clamp(40px, 6svh, 72px)' }}>
+            <div className="pm-head pm-wrap reveal" style={{ marginBottom: 'clamp(8px, 2svh, 24px)' }}>
+              <p className="pm-kicker">{t('What we do')}</p>
+              <h2 id="divisions-title" className="pm-h2" style={{ fontSize: 'clamp(36px, min(5.2vw, 7svh), 72px)' }}>{t('Our services.')}</h2>
+            </div>
+            <WaterCarousel />
           </div>
         </section>
 

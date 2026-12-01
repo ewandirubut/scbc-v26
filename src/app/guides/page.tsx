@@ -1,6 +1,6 @@
 import PageShell from '@/components/PageShell';
 import GuidesTabs, { type Guide } from '@/components/GuidesTabs';
-import { company, services, siteUrl, waLink, matrixAuditors } from '@/content/site';
+import { services, siteUrl, waLink, matrixAuditors } from '@/content/site';
 import { serviceDetails } from '@/content/service-details';
 import { guideCodes, byCode, enquireHref } from '@/content/services-catalog';
 import { pageMeta } from '@/lib/seo';

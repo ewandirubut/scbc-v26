@@ -323,7 +323,7 @@ const CSS = `
 /* ── Stage (full-bleed ring video) ── */
 .gt-stage {
   position: relative; isolation: isolate; overflow: hidden;
-  max-width: 2000px; margin: 0 auto; border-radius: 28px; height: clamp(600px, calc(100svh - var(--nav-h, 52px) - 48px), 920px);
+  height: clamp(600px, calc(100svh - var(--nav-h, 52px) - 48px), 920px);
   display: grid; place-items: center; background: #000; color: #fff; text-align: center;
 }
 .gt-stage-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: fill; transition: filter .6s var(--ease); }
@@ -423,7 +423,7 @@ const CSS = `
 @media (max-width: 899px) {
   .gt-rail { width: auto; margin: 0; justify-content: flex-start; }
   .gt-rail-wrap { left: 20px; right: 64px; justify-content: flex-start; }
-  .gt-stage { height: auto; min-height: min(150vw, 760px); padding: 72px 0 110px; border-radius: 22px; }
+  .gt-stage { height: auto; min-height: min(150vw, 760px); padding: 72px 0 110px; }
   .gt-stage-video { object-fit: cover; }
   /* Dark centre so copy stays readable where the ring passes behind it on narrow screens. */
   .gt-stage::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;

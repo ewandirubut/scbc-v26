@@ -29,7 +29,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
-      <head><noscript><style>{'.reveal,.hero-in,.hero-media{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.intro{display:none!important}'}</style></noscript></head>
+      <head><noscript><style>{'.reveal{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.intro{display:none!important}'}</style></noscript></head>
       <body suppressHydrationWarning>
         <a href="#main" className="skip">Skip to content</a>
         <OfflineBanner />

@@ -77,7 +77,7 @@ export default function Page() {
         .itc-intro, .itc-hero { height: clamp(600px, calc(100svh - var(--nav-h, 52px) - 48px), 900px); }
         .itc-intro { display: flex; align-items: center; justify-content: center; padding-block: 40px; }
         .itc-intro > .pm-wrap { width: 100%; }
-        .itc-hero { position: relative; max-width: 2000px; margin: 0 auto; border-radius: 28px; overflow: clip; background: #DFE0E5;
+        .itc-hero { position: relative; overflow: clip; background: #DFE0E5;
           box-shadow: 0 1px 2px rgba(0,0,0,.03); transition: transform .55s var(--ease), box-shadow .55s var(--ease); }
         .itc-hero picture { position: absolute; inset: 0; }
         .itc-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
@@ -100,7 +100,7 @@ export default function Page() {
         @media (max-width: 734px) {
           .itc-intro, .itc-hero { height: auto; }
           .itc-intro { padding-block: 56px 40px; }
-          .itc-hero { border-radius: 22px; display: flex; flex-direction: column; }
+          .itc-hero { display: flex; flex-direction: column; }
           .itc-hero picture { position: relative; aspect-ratio: 4 / 5; }
           .itc-hero-foot { position: relative; flex-direction: column; align-items: flex-start; padding: 24px 22px 28px; }
           .itc-hero-title { font-size: 44px; }

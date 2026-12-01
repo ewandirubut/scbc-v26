@@ -25,7 +25,7 @@ export const namespaces: Record<string, () => Set<string>> = {
     ...divisions.map((d) => d.shortName), ...offices.map((o) => o.name), company.tagline,
   ]),
   home: () => new Set([
-    ...literalKeys(['src/views/HomeView.tsx', 'src/components/home/SkylineHero.tsx', 'src/components/home/WaterCarousel.tsx', 'src/app/[lang]/page.tsx']),
+    ...literalKeys(['src/views/HomeView.tsx', 'src/components/home/HeroStage.tsx', 'src/components/home/WaterCarousel.tsx', 'src/app/[lang]/page.tsx']),
     ...divisions.flatMap((d) => [d.name, d.card]), ...whyChoose.flatMap((w) => [w.title, w.body]),
     ...[journeySteps[0], journeySteps[1], journeySteps[5]].flatMap((s) => [s.title, firstSentence(s.body)]), 'Delivery and support', company.promise,
     'Who we are', 'All 35 services', 'How we check', 'About Matrix', // Why Matrix card links

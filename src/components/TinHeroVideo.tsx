@@ -91,11 +91,10 @@ export default function TinHeroVideo({ src, srcMobile, poster, posterMobile, eye
 }
 
 const css = `
-.tvh { background: var(--bg-gray, #F5F5F7); padding: 12px 30px 0; }
+.tvh { background: var(--bg-gray, #F5F5F7); }
 .tvh-tile {
-  position: relative; isolation: isolate; overflow: hidden; margin: 0 auto; max-width: 2000px;
-  border-radius: 18px; background: #05070f; color: #F5F5F7;
-  aspect-ratio: 1380 / 756; min-height: 520px; max-height: calc(100svh - var(--nav-h) - 40px);
+  position: relative; isolation: isolate; overflow: hidden; background: #05070f; color: #F5F5F7;
+  height: clamp(520px, 54.8vw, calc(100svh - var(--nav-h) - 40px));
 }
 .tvh-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 50%; z-index: -2; }
 .tvh-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -125,8 +124,7 @@ const css = `
 
 @media (max-width: 1068px) { .tvh-foot { padding: 0 36px 36px; } }
 @media (max-width: 734px) {
-  .tvh { padding: 8px 16px 0; }
-  .tvh-tile { aspect-ratio: 4 / 5; min-height: 0; max-height: none; }
+  .tvh-tile { height: auto; aspect-ratio: 4 / 5; }
   /* The phone file is already a 4:5 cut centred on the subject. */
   .tvh-video { object-position: 50% 50%; }
   .tvh-foot { flex-direction: column; align-items: flex-start; padding: 0 22px 24px; gap: 18px; }

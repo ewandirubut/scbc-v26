@@ -321,14 +321,12 @@ export default function CoverflowGallery({ division, look }: { division: Divisio
 }
 
 const CSS = `
-/* Each division is one full-width card on a grey page: 30px gutters (16px on phones), lifts slightly on hover. */
-.cf-shell { background: #F5F5F7; padding: 12px 30px; }
-:not(.cf-shell) + .cf-shell { padding-top: 30px; }
-.cf-shell:last-of-type { padding-bottom: 30px; }
+/* Each division is one edge-to-edge block, lifts slightly on hover. */
+.cf-shell { background: #F5F5F7; }
 .cf-section { --ease: cubic-bezier(.22,1,.36,1); --glide: cubic-bezier(.25,.8,.25,1); --step: calc(var(--tw) * var(--spacing));
   /* Card width is capped by screen height too, so a whole division fits a laptop screen. */
   --th: min(36svh, max(220px, calc(100svh - 540px))); --tw: min(var(--cw), calc(var(--th) * var(--rw) / var(--rh)));
-  max-width: 2000px; margin: 0 auto; padding: clamp(32px, 5.5svh, 64px) 0; overflow: hidden; border-radius: 28px;
+  padding: clamp(32px, 5.5svh, 64px) 0; overflow: hidden;
   box-shadow: 0 1px 2px rgba(0,0,0,.03); transition: transform .55s var(--ease), box-shadow .55s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .cf-section:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,30,80,.25); }
@@ -402,10 +400,7 @@ const CSS = `
 @keyframes cf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (max-width: 734px) {
-  .cf-shell { padding: 8px 16px; }
-  :not(.cf-shell) + .cf-shell { padding-top: 16px; }
-  .cf-shell:last-of-type { padding-bottom: 16px; }
-  .cf-section { padding: 56px 0 48px; border-radius: 22px; --th: 999px; --tw: min(80vw, 440px); }
+  .cf-section { padding: 56px 0 48px; --th: 999px; --tw: min(80vw, 440px); }
   .cf-info { min-height: 200px; }
   .cf-stage { padding: 28px 0 36px; }
   .cf-desc { font-size: 16px; }

@@ -10,3 +10,7 @@ next-env.d.ts
 npm-debug.log*
 graphify-out/
 _archive/
+.reanimate/
+
+motion/node_modules/
+*.textClipping
